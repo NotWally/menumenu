@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>La Venizia - Menu</title>
+		<script src="https://cdn.tailwindcss.com"></script>
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+		/>
+		<style>
+			body {
+				font-family: "Times New Roman", Times, serif;
+				background-color: #faf9f6;
+				background-image: url("https://www.transparenttextures.com/patterns/white-linen.png");
+				background-repeat: repeat;
+			}
+
+			/* SCREEN & PRINT HEADER STYLING */
+			header {
+				position: relative;
+				padding: 0.5rem 1rem;
+				text-align: center;
+				background-color: transparent !important;
+				margin-bottom: 1rem;
+			}
+
+			header::before {
+				content: "";
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: url("https://melitamarinegroup.net/wp-content/uploads/2018/08/italian-flag.jpg")
+					center/cover no-repeat;
+				opacity: 0.5; /* very faint watermark */
+				z-index: -1;
+			}
+
+			header h1 {
+				margin: 0;
+				font-size: 28px;
+				font-style: italic;
+				color: #000;
+				position: relative;
+				z-index: 1;
+			}
+
+			header .logo {
+				position: absolute;
+				top: 0.3rem;
+				left: 0.3rem;
+				width: 50px;
+				height: auto;
+				z-index: 1;
+			}
+
+			@media print {
+				/* === GENERAL PAGE SETUP === */
+				@page {
+					size: A4;
+					margin: 1cm;
+				}
+
+				body {
+					font-family: "Times New Roman", serif;
+					font-size: 11px;
+					line-height: 1.3;
+					background: white !important;
+					color: #000;
+					-webkit-print-color-adjust: exact;
+					print-color-adjust: exact;
+					margin: 0;
+				}
+
+				/* Hide footer, allergens, screen-only extras */
+				footer,
+				.allergen-key {
+					display: none !important;
+				}
+
+				/* === HEADER === */
+				/* Restaurant name in print */
+				header {
+					text-align: center;
+					margin-bottom: 0.4rem; /* smaller space below */
+					padding-bottom: 0.3rem;
+					border-bottom: 1px solid #000; /* thin divider */
+				}
+				header h1 {
+					font-size: 22px; /* smaller than screen */
+					font-weight: bold;
+					margin: 0;
+				}
+				header p {
+					display: none !important; /* hide "Authentic Italian Cuisine" */
+				}
+
+				/* === CHEF'S SPECIAL === */
+				.chefs-special {
+					column-span: all;
+					width: 100% !important;
+					background: #f4f4f4;
+					border: 1px solid #bbb;
+					border-radius: 5px;
+					padding: 0.3rem 0.3rem;
+					margin: 0 0 0.4rem 0;
+
+					/* Center content */
+					display: flex !important;
+					flex-direction: column !important;
+					justify-content: center !important;
+					align-items: center !important;
+					text-align: center !important;
+
+					break-inside: avoid;
+					page-break-inside: avoid;
+				}
+				.chefs-special .text-xs {
+					font-size: 10px !important;
+					text-transform: uppercase;
+					letter-spacing: 1px;
+				}
+				.chefs-special .text-2xl,
+				.chefs-special .text-3xl {
+					font-size: 16px !important;
+					font-weight: bold;
+					font-style: italic;
+					margin-bottom: 0.1rem;
+				}
+				.chefs-special p {
+					font-size: 10.5px !important;
+					margin: 0.1rem 0;
+				}
+				.chefs-special .price-box {
+					background: none !important;
+					border: none !important;
+					padding: 0 !important;
+					font-weight: bold;
+					font-size: 12px !important;
+					color: #000 !important;
+					margin-top: 0.1rem;
+				}
+
+				/* === TWO-COLUMN MENU LAYOUT === */
+				main {
+					column-count: 2;
+					column-gap: 1rem;
+				}
+
+				/* === MENU SECTIONS === */
+				.menu-section {
+					background: #fff;
+					border: 1px solid #bbb;
+					border-radius: 4px;
+					padding: 0.4rem 0.4rem;
+					margin-bottom: 0.2rem;
+					break-inside: avoid;
+					page-break-inside: avoid;
+				}
+				.menu-section h2 {
+					text-align: center;
+					text-transform: uppercase;
+					font-size: 13px !important;
+					font-weight: bold;
+					margin: 0 0 0.3rem 0;
+					border-bottom: 1px solid #bbb;
+					padding-bottom: 0.15rem;
+				}
+
+				/* === MENU ITEMS === */
+				.mb-8 {
+					margin: 0 !important;
+					padding: 0.25rem 0 !important;
+					border-bottom: 1px solid #ddd;
+					break-inside: avoid;
+				}
+				.mb-8:last-child {
+					border-bottom: none;
+				}
+
+				/* Dish name + price */
+				.flex.justify-between {
+					display: flex;
+					justify-content: space-between;
+					align-items: baseline;
+				}
+				.flex.justify-between h3 {
+					font-size: 12px;
+					font-weight: bold;
+					font-style: italic;
+					margin: 0;
+				}
+				.flex.justify-between span {
+					font-size: 11px;
+					font-weight: bold;
+				}
+
+				/* Descriptions */
+				p {
+					font-size: 10px !important;
+					margin: 0.15rem 0 0.2rem 0;
+					color: #333;
+				}
+
+				/* Hide allergen key section in print */
+				.allergen-key {
+					display: none !important;
+				}
+
+				/* Ensure allergens on dishes still show in print */
+				.flex.flex-wrap.gap-2 {
+					display: flex !important;
+					flex-wrap: wrap !important;
+					gap: 0.25rem !important;
+					margin-top: 0.25rem !important;
+				}
+				.flex.flex-wrap.gap-2 span {
+					display: inline-flex !important;
+					align-items: center !important;
+					gap: 0.25rem !important;
+					font-size: 9.5px !important;
+					font-weight: bold !important;
+					padding: 0.15rem 0.4rem !important;
+					border: 1px solid #ccc !important;
+					border-radius: 9999px !important;
+					background: #f4f4f4 !important;
+					color: #000 !important;
+				}
+				.flex.flex-wrap.gap-2 span i {
+					font-size: 9px !important;
+				}
+
+				/* Remove background colors/shadows */
+				.shadow-sm,
+				.border,
+				[class*="bg-"] {
+					background: none !important;
+					box-shadow: none !important;
+					border: none !important;
+				}
+			}
+		</style>
+	</head>
+	<body class="text-gray-800">
+		<!-- Header -->
+		<header
+			class="bg-white text-center py-8 shadow-sm border-b border-gray-200"
+		>
+			<img
+				class="logo"
+				src="https://veneziabourton.co.uk/wp-content/uploads/2023/02/Venezia-Bourton.png"
+				alt="Logo"
+			/>
+
+			<h1
+				class="text-4xl md:text-5xl font-bold italic text-gray-900 tracking-wide"
+			>
+				La Venizia
+			</h1>
+			<p class="text-lg md:text-xl text-gray-700 mt-2">
+				Authentic Italian Cuisine
+			</p>
+		</header>
+
+		<!-- Chef’s Special -->
+		<div class="bg-[#f8f4ec] border-b border-t border-gray-300 shadow-sm">
+			<div
+				class="chefs-special max-w-5xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4 md:gap-8 text-center md:text-left"
+			>
+				<div class="flex flex-col gap-1">
+					<span class="text-xs uppercase tracking-wider text-gray-500"
+						>Chef’s Special of the Day</span
+					>
+					<p
+						class="text-2xl md:text-3xl font-bold italic text-gray-900"
+					>
+						Tagliatelle al Tartufo
+					</p>
+					<p class="text-sm md:text-base text-gray-600 max-w-lg">
+						Fresh egg pasta in a creamy truffle sauce, topped with
+						shaved Parmesan
+					</p>
+				</div>
+				<span
+					class="price-box bg-yellow-100 text-yellow-800 font-semibold px-6 py-2 rounded-full shadow-md border border-yellow-300"
+				>
+					£17.95
+				</span>
+			</div>
+		</div>
+
+		<main class="max-w-5xl mx-auto px-4 py-10">
+			<!-- ANTIPASTI -->
+			<div class="menu-section">
+				<h2
+					class="text-2xl md:text-3xl font-bold border-b-2 border-gray-300 pb-1 mb-6"
+				>
+					Antipasti
+				</h2>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Bruschetta al Pomodoro
+						</h3>
+						<span class="font-bold">£6.50</span>
+					</div>
+					<p class="mt-2">
+						Toasted ciabatta with fresh tomatoes, basil, garlic, and
+						olive oil.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Calamari Fritti
+						</h3>
+						<span class="font-bold">£8.95</span>
+					</div>
+					<p class="mt-2">
+						Lightly battered squid with garlic aioli.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-purple-100 text-purple-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-fish"></i> Molluscs</span
+						>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-egg"></i> Eggs</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Caprese Salad
+						</h3>
+						<span class="font-bold">£7.50</span>
+					</div>
+					<p class="mt-2">
+						Buffalo mozzarella, vine tomatoes, basil, and olive oil.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Prosciutto e Melone
+						</h3>
+						<span class="font-bold">£8.50</span>
+					</div>
+					<p class="mt-2">Parma ham with sweet cantaloupe melon.</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-green-100 text-green-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-circle-check"></i> None</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Arancini di Riso
+						</h3>
+						<span class="font-bold">£7.95</span>
+					</div>
+					<p class="mt-2">
+						Crispy fried risotto balls filled with mozzarella and
+						peas, served with marinara sauce.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-cheese"></i> Milk
+						</span>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Insalata di Mare
+						</h3>
+						<span class="font-bold">£9.95</span>
+					</div>
+					<p class="mt-2">
+						Chilled seafood salad with prawns, squid, and mussels
+						dressed in lemon and olive oil.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-purple-100 text-purple-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-fish"></i> Molluscs
+						</span>
+						<span
+							class="px-2 py-1 bg-orange-100 text-orange-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-shrimp"></i> Crustaceans
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="menu-section">
+				<!-- PASTA -->
+				<h2
+					class="text-2xl md:text-3xl font-bold border-b-2 border-gray-300 pb-1 mb-6"
+				>
+					Pasta
+				</h2>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Spaghetti alla Carbonara
+						</h3>
+						<span class="font-bold">£13.95</span>
+					</div>
+					<p class="mt-2">
+						Pancetta, egg, Pecorino Romano, and black pepper.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-egg"></i> Eggs</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Penne Arrabbiata
+						</h3>
+						<span class="font-bold">£11.50</span>
+					</div>
+					<p class="mt-2">
+						Spicy tomato sauce with garlic, parsley, and chili.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Lasagna al Forno
+						</h3>
+						<span class="font-bold">£14.50</span>
+					</div>
+					<p class="mt-2">
+						Layered pasta with beef ragu, béchamel, and Parmesan.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+						<span
+							class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-egg"></i> Eggs</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Gnocchi al Pesto
+						</h3>
+						<span class="font-bold">£12.95</span>
+					</div>
+					<p class="mt-2">
+						Potato gnocchi with basil pesto and Parmesan.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+						<span
+							class="px-2 py-1 bg-green-100 text-green-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-apple-whole"></i> Nuts</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Fettuccine Alfredo
+						</h3>
+						<span class="font-bold">£12.50</span>
+					</div>
+					<p class="mt-2">
+						Ribbon pasta tossed in a creamy Parmesan sauce with
+						butter and black pepper.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-cheese"></i> Milk
+						</span>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Pappardelle al Cinghiale
+						</h3>
+						<span class="font-bold">£14.95</span>
+					</div>
+					<p class="mt-2">
+						Wide egg pasta with slow-braised wild boar ragu in a
+						rich tomato and red wine sauce.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="menu-section">
+				<!-- PIZZA -->
+				<h2
+					class="text-2xl md:text-3xl font-bold border-b-2 border-gray-300 pb-1 mb-6"
+				>
+					Pizza
+				</h2>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">Margherita</h3>
+						<span class="font-bold">£10.50</span>
+					</div>
+					<p class="mt-2">Tomato, mozzarella, and fresh basil.</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Quattro Formaggi
+						</h3>
+						<span class="font-bold">£13.50</span>
+					</div>
+					<p class="mt-2">
+						Mozzarella, Gorgonzola, Parmesan, and fontina cheese.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Prosciutto e Funghi
+						</h3>
+						<span class="font-bold">£12.95</span>
+					</div>
+					<p class="mt-2">Tomato, mozzarella, ham, and mushrooms.</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">Diavola</h3>
+						<span class="font-bold">£12.95</span>
+					</div>
+					<p class="mt-2">
+						Spicy salami, tomato, mozzarella, and chili oil.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Capricciosa
+						</h3>
+						<span class="font-bold">£13.95</span>
+					</div>
+					<p class="mt-2">
+						Tomato, mozzarella, ham, mushrooms, artichokes, and
+						olives.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-cheese"></i> Milk
+						</span>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Vegetariana
+						</h3>
+						<span class="font-bold">£11.95</span>
+					</div>
+					<p class="mt-2">
+						Tomato, mozzarella, grilled vegetables, and fresh basil.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-cheese"></i> Milk
+						</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="menu-section">
+				<!-- DOLCI -->
+				<h2
+					class="text-2xl md:text-3xl font-bold border-b-2 border-gray-300 pb-1 mb-6"
+				>
+					Dolci
+				</h2>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">Tiramisu</h3>
+						<span class="font-bold">£6.95</span>
+					</div>
+					<p class="mt-2">
+						Espresso-soaked sponge with mascarpone cream and cocoa.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+						<span
+							class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-egg"></i> Eggs</span
+						>
+						<span
+							class="px-2 py-1 bg-orange-100 text-orange-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-seedling"></i> Soya</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Panna Cotta
+						</h3>
+						<span class="font-bold">£6.50</span>
+					</div>
+					<p class="mt-2">
+						Creamy vanilla panna cotta with berry coulis.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Cannoli Siciliani
+						</h3>
+						<span class="font-bold">£5.95</span>
+					</div>
+					<p class="mt-2">
+						Crisp pastry tubes filled with ricotta cream and
+						pistachios.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-bread-slice"></i>
+							Gluten</span
+						>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+						<span
+							class="px-2 py-1 bg-green-100 text-green-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-apple-whole"></i> Nuts</span
+						>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Gelato Artigianale
+						</h3>
+						<span class="font-bold">£4.95</span>
+					</div>
+					<p class="mt-2">Selection of Italian artisan ice creams.</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-cheese"></i> Milk</span
+						>
+						<span
+							class="px-2 py-1 bg-green-100 text-green-800 rounded-full flex items-center gap-1"
+							><i class="fa-solid fa-apple-whole"></i> Nuts</span
+						>
+					</div>
+				</div>
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Profiteroles al Cioccolato
+						</h3>
+						<span class="font-bold">£5.95</span>
+					</div>
+					<p class="mt-2">
+						Choux pastry filled with whipped cream and covered in
+						rich chocolate sauce.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-cheese"></i> Milk
+						</span>
+						<span
+							class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-egg"></i> Eggs
+						</span>
+					</div>
+				</div>
+
+				<div
+					class="mb-8 p-6 rounded-lg shadow-sm bg-white border border-gray-200"
+				>
+					<div class="flex justify-between">
+						<h3 class="italic font-semibold text-lg">
+							Cassata Siciliana
+						</h3>
+						<span class="font-bold">£6.95</span>
+					</div>
+					<p class="mt-2">
+						Traditional Sicilian sponge cake layered with ricotta
+						cream, candied fruit, and marzipan.
+					</p>
+					<div
+						class="mt-3 flex flex-wrap gap-2 text-xs font-semibold"
+					>
+						<span
+							class="px-2 py-1 bg-red-100 text-red-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-bread-slice"></i> Gluten
+						</span>
+						<span
+							class="px-2 py-1 bg-blue-100 text-blue-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-cheese"></i> Milk
+						</span>
+						<span
+							class="px-2 py-1 bg-green-100 text-green-800 rounded-full flex items-center gap-1"
+						>
+							<i class="fa-solid fa-apple-whole"></i> Nuts
+						</span>
+					</div>
+				</div>
+			</div>
+			<!-- Repeat above block for ALL menu items with correct allergens -->
+
+			<!-- Allergen Key -->
+			<section
+				class="allergen-key mt-10 p-5 border border-gray-200 rounded-lg bg-white shadow-sm"
+			>
+				<h3 class="text-lg font-bold mb-4">UK Major Allergens</h3>
+				<div
+					class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-sm"
+				>
+					<span
+						><i class="fa-solid fa-bread-slice text-red-600"></i>
+						Gluten</span
+					>
+					<span
+						><i class="fa-solid fa-shrimp text-orange-600"></i>
+						Crustaceans</span
+					>
+					<span
+						><i class="fa-solid fa-egg text-yellow-600"></i>
+						Eggs</span
+					>
+					<span
+						><i class="fa-solid fa-fish text-blue-600"></i>
+						Fish</span
+					>
+					<span>🥜 Peanuts</span>
+					<span
+						><i class="fa-solid fa-seedling text-green-700"></i>
+						Soybeans</span
+					>
+					<span
+						><i class="fa-solid fa-cheese text-blue-600"></i>
+						Milk</span
+					>
+					<span
+						><i class="fa-solid fa-apple-whole text-green-600"></i>
+						Nuts</span
+					>
+					<span
+						><i class="fa-solid fa-carrot text-orange-600"></i>
+						Celery</span
+					>
+					<span
+						><i class="fa-solid fa-seedling text-yellow-600"></i>
+						Mustard</span
+					>
+					<span
+						><i class="fa-solid fa-seedling text-green-700"></i>
+						Sesame</span
+					>
+					<span
+						><i class="fa-solid fa-wine-bottle text-purple-600"></i>
+						Sulphites</span
+					>
+					<span
+						><i class="fa-solid fa-leaf text-green-600"></i>
+						Lupin</span
+					>
+					<span
+						><i class="fa-solid fa-fish text-blue-600"></i>
+						Molluscs</span
+					>
+				</div>
+			</section>
+		</main>
+
+		<footer
+			class="bg-gray-900 text-white text-center py-6 mt-12 shadow-inner"
+		>
+			<p class="text-sm">&copy; 2025 La Venizia. All rights reserved.</p>
+		</footer>
+	</body>
+</html>
